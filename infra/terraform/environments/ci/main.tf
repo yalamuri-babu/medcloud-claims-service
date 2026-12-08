@@ -1,7 +1,8 @@
 resource "aws_eip" "nat" {
-  count  = var.enable_nat_gateway ? 1 : 0
   domain = "vpc"
-
+  lifecycle {
+    prevent_destroy = true
+  }
   tags = merge(local.common_tags, {
     Name = "${local.name_prefix}-nat-eip"
   })
@@ -10,7 +11,7 @@ resource "aws_eip" "nat" {
 resource "aws_nat_gateway" "nat" {
   count = var.enable_nat_gateway ? 1 : 0
 
-  allocation_id     = aws_eip.nat[count.index].id
+  allocation_id     = aws_eip.nat.id
   subnet_id         = data.aws_subnet.public.id
   connectivity_type = "public"
 

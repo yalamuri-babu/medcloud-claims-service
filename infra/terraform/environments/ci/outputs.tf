@@ -29,11 +29,11 @@ output "nat_gateway_id" {
 }
 
 output "nat_public_ip" {
-  description = "Public Elastic IP address when NAT is enabled"
-  value       = one(aws_eip.nat[*].public_ip)
+  description = "Persistent public Elastic IP address for CI outbound connectivity"
+  value       = aws_eip.nat.public_ip
 }
 
 output "nat_eip_allocation_id" {
-  description = "Elastic IP allocation ID when NAT is enabled"
-  value       = one(aws_eip.nat[*].id)
+  description = "Persistent Elastic IP allocation ID"
+  value       = aws_eip.nat.id
 }
