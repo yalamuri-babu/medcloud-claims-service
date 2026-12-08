@@ -52,3 +52,5 @@ crash.*.log
 
 # Local state lock
 .terraform.tfstate.lock.info
+/infra/terraform/environments/ci/terraform.tfvars
+/infra/terraform/environments/ci/ci.s3.tfbackend
