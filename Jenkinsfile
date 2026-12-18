@@ -65,10 +65,12 @@ pipeline {
         stage('Set Image Tag') {
             steps {
                 script {
-                    env.IMAGE_TAG = sh(
+                    def gitSha = sh(
                         script: 'git rev-parse --short=8 HEAD',
                         returnStdout: true
                     ).trim()
+
+                    env.IMAGE_TAG = "${gitSha}-${env.BUILD_NUMBER}"
                 }
 
                 sh '''
