@@ -88,6 +88,8 @@ pipeline {
 
                     echo "===== DOCKER BUILD ====="
                     docker build \
+                    --pull \
+                    --no-cache \
                       -t ${IMAGE_NAME}:${IMAGE_TAG} \
                       .
                 '''
