@@ -19,17 +19,15 @@
     <description>MedCloud Claims Service</description>
 
     <properties>
-        <java.version>21</java.version>
-
-        <!--
-          Security override:
-          Spring Boot 4.1.1 manages Tomcat 11.0.24 by default.
-          Trivy detected CRITICAL vulnerabilities in 11.0.24.
-          Upgrade the managed Tomcat family to the patched release.
-        -->
-        <tomcat.version>11.0.25</tomcat.version>
-    </properties>
-
+    <java.version>21</java.version>
+    <!--
+      Security override:
+      Trivy detected CVE-2026-118028 in Tomcat 11.0.25.
+      Upgrade the managed Tomcat family to 11.0.29,
+      the scanner-reported fixed version.
+    -->
+    <tomcat.version>11.0.29</tomcat.version>
+   </properties>
 <dependencies>
 
     <dependency>
